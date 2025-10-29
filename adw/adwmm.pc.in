@@ -1,0 +1,21 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+datarootdir=@datarootdir@
+datadir=@datadir@
+includedir=@includedir@
+
+adwprocm4dir=${libdir}/@ADWMM_MODULE_NAME@/proc/m4
+
+docdir=${datarootdir}/doc/@ADWMM_MODULE_NAME@
+doxytagfile=${docdir}/reference/@ADWMM_MODULE_NAME@.tag
+htmlrefdir=${docdir}/reference/html
+htmlrefpub=https://gnome.pages.gitlab.gnome.org/@PACKAGE_TARNAME@/
+
+Name: adwmm
+Description: C++ binding for the libadwaita toolkit
+Version: @PACKAGE_VERSION@
+URL: https://adwmm.gnome.org/
+Requires: @ADWMM_MODULES@
+Libs: -L${libdir} -ladwmm@MSVC_TOOLSET_VER@-@ADWMM_API_VERSION@
+Cflags: -I${includedir}/@ADWMM_MODULE_NAME@ -I${libdir}/@ADWMM_MODULE_NAME@/include

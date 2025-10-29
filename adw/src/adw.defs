@@ -1,0 +1,5 @@
+(include adw_methods.defs)
+(include adw_extra_objects.defs)
+(include adw_signals.defs)
+(include adw_vfuncs.defs)
+(include adw_enums.defs)

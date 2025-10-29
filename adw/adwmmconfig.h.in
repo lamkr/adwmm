@@ -1,0 +1,40 @@
+
+#ifndef _ADWMM_CONFIG_H
+#define _ADWMM_CONFIG_H
+
+#include <gskmmconfig.h>
+
+/* Define to omit deprecated API from adwmm. */
+#undef ADWMM_DISABLE_DEPRECATED
+
+/* Major version number of adwmm. */
+#undef ADWMM_MAJOR_VERSION
+
+/* Micro version number of adwmm. */
+#undef ADWMM_MICRO_VERSION
+
+/* Minor version number of adwmm. */
+#undef ADWMM_MINOR_VERSION
+
+/* Define when building adwmm as a static library. */
+#undef ADWMM_STATIC_LIB
+
+/* Enable DLL-specific stuff only when not building a static library */
+#if !defined(__CYGWIN__) && defined(_WIN32) && !defined(ADWMM_STATIC_LIB)
+# define ADWMM_DLL 1
+#endif
+
+#ifdef ADWMM_DLL
+# if defined(GDKMM_BUILD) || defined(GSKMM_BUILD) || defined(ADWMM_BUILD)
+#  define ADWMM_API __declspec(dllexport)
+# elif !defined (__GNUC__)
+#  define ADWMM_API __declspec(dllimport)
+# else /* don't dllimport classes/methods on GCC/MinGW */
+#  define ADWMM_API
+# endif
+#else
+/* Build a static library or a non-native Windows library */
+# define ADWMM_API
+#endif /* ADWMM_DLL */
+
+#endif /* !_ADWMM_CONFIG_H */
